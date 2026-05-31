@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Categoria extends Model
+{
+    use HasFactory;
+
+    protected $table = 'Categoria';
+
+    protected $primaryKey = 'Id';
+
+    public $timestamps = false;
+
+    protected $fillable = [
+        'Nombre'
+    ];
+
+    public function productos()
+    {
+        return $this->hasMany(Producto::class, 'IdCategoria');
+    }
+}
